@@ -2,6 +2,167 @@
 
 Newest first. Every change lists the date, what changed, old and new value, and the source.
 
+## Version 13, 2026-12-29
+
+Merge. Kat chose to move the scheduled review from the _classic_beta_ folder to this one, the copy the live game loads.
+
+- Rules.lua replaced with the _classic_beta_ copy (its version 10, 2026-12-29), numbered 13 here so the version keeps rising. Build 1.60.1.70685 -> 1.60.1.71619.
+- The four "Beta folder version" entries below come from that copy and carry every change with sources. This copy already had the October PvP crit, Retribution Aura and threat fixes they mention as missed.
+- Source keys from this copy that no value uses were dropped (the gh-build keys except 70291 and 70058, and wcl-builds). Their URLs stay in the entries below.
+- The _classic_beta_ copy is no longer updated.
+
+## Beta folder version 10, 2026-12-29
+
+Scheduled review of everything published since 2026-12-25, plus corrections for October fixes this copy had missed. Blizzard has posted no hotfix list after December 18 and no class post after the December 21 Mage tuning. The Known Issues thread is still the November 5 edition.
+
+### Build
+- Unchanged: 1.60.1.71619. Still current on https://kovarel.com/wow-forever/patches, https://foreverchanges.pro/patch-notes and https://metammo.com/wow-forever/patch-notes. The 1.60.2 test realm is at 71567 (December 17 to 19), Hardcore testing, not used. wago.tools/builds refuses automated reading, so the wow_classic_beta row was not checked.
+
+### Changed
+- combat.bearCritRageBonus: value stays 1.0, status reported -> confirmed, src wowgg-oct8 -> bz-devnotes-oct8. Blizzard, October 8: "Additional Rage generated from landing Critical Strikes increased to 100% increased Rage (Was 75%)." https://us.forums.blizzard.com/en/wow/t/wow-forever-beta-development-notes-%E2%80%93-updated-october-8/2360696/5
+- combat.warriorCritRageBonus: note only, now points to bearCritRageBonus.
+- New source keys: bz-devnotes-oct8, gh-build-70291, ws-pet-creature.
+- ForeverRules.toc: Version 9 -> 10, X-Updated 2026-12-25 -> 2026-12-29.
+
+### Bugs
+- pvp-crit-half: fixedIn nil -> 1.60.1.70291, src wh-pvpcrit-bug -> bz-devnotes-oct8. Blizzard, October 8: "Critical strikes in PvP no longer have reduced efficacy." Same post. Versions 7 to 9 of this file wrongly kept it open. 70291 is the first build recorded after the post (https://github.com/ElliotWood/Forever/pull/757, as read by the October 13 review in the _forever_ copy, not read again today).
+- ret-aura-target-sp: fixedIn 1.60.1.70425 -> 1.60.1.70291, src wowgg-oct8 -> bz-devnotes-oct8. Same post and build reasoning.
+- debuffs-no-threat: still open, Demoralizing Shout removed from spells. Blizzard, October 8: Demoralizing Shout and Demoralizing Roar "Now puts some threat on all affected targets." October 15: Faerie Fire "Now generates threat while in Bear Form or Dire Bear Form". https://us.forums.blizzard.com/en/wow/t/wow-forever-beta-development-notes-%E2%80%93-updated-october-15/2360696/6
+- New pet-creature-type-bonus (pet, attackpower, spellpower), reported, fixedIn 1.60.1.71619. Since December 23, Hunter pets, Summon Hawk hawks and Warlock demons share the owner's Attack Power against a creature type, and demons also share Spell Damage against one. Data trackers only, no Blizzard note. The amounts are filled in by the server and nobody has measured them. https://github.com/wowsims/forever/issues/1802 and https://foreverchanges.pro/patch-notes
+- Unchanged (open): glancing (3 entries), arcane-missiles-pushback, next-attack-queue, bear-armor-mult, eureka-partial, parry-block-behind, revelation-autoattack-crit. The November 5 live Known Issues post lists none of them, but says it "is not a comprehensive list", and no fix note was found, so they stay open.
+
+### Conflicts with tested values
+- None. No value in Rules.lua has status tested yet.
+
+### Two copies of this file
+- This folder (_classic_beta_) and _forever_\Interface\AddOns\ForeverRules drifted apart in October. The _forever_ copy, the one the live game loads, is at its own version 12 from 2026-10-30 and has none of the December entries. This review edited only this folder, as its instructions say.
+
+### Seen but not added (no key in Rules.lua, or not confirmed)
+- Arcanum of Rapidity +1% haste including casts (December 22): now seen by wowforevertalents, MaxDPS and vi.ki. Still an enchant with no Blizzard note, so combat.hasteOnGear stays false.
+- Reckless Swings global cooldown 1.0 -> 1.5s: RealmList says it was pushed on the Chinese service only; other trackers don't limit it. Unclear. https://realmlist.org/resources/briefings/forever-undocumented-december-23-pet-soul-bag-los-hotfixes/
+- Sniper Shot ranks share one 15s cooldown; Volley and Blizzard check line of sight (not tested in game per the same page).
+- Scarlet Judge's Mace is now a Rare caster mace (kovarel dates it December 27, MaxDPS lists it under build 71619).
+- Could not read: wago.tools/builds, Wowhead's Forever news and blue tracker lists (empty page shells) and the Icy Veins news list (server error). Blizzard's posts were checked through the forum and four other trackers instead.
+
+## Beta folder version 9, 2026-12-25
+
+Scheduled review of everything published since 2026-12-08: Blizzard hotfixes of December 9 through 18, the December 21 Mage tuning post (live December 22 US, December 23 EU), the 1.60.2 PTR opening and the newest client builds. No new Known Issues edition (still November 5). No new Development Notes for live; the 1.60.2 PTR (Hardcore ruleset, Skyborne SD models) opened December 15/16 with no combat notes yet.
+
+### Build
+- Build: 1.60.1.71309 -> 1.60.1.71619. Client builds since the last review: 71346 (December 9, raid update), 71427 (December 14), 71542 (December 17/18), 71619 (December 22). 71619 is listed as current by https://kovarel.com/wow-forever/patches (new key kv-patches), https://classicwowforever.com/blue-tracker/ and https://wowforever.vi.ki/development-and-release (which says Blizzard's version server listed it for the Americas and Europe on December 22). Same decision as versions 7 and 8: the field tracks the newest live build, since the beta ended in October. wago.tools/builds still refuses automated reading, so the wow_classic_beta row could not be checked. The 1.60.2 PTR build (71347 per https://warcraft.wiki.gg/wiki/Patch_1.60.2/API_changes) is a test realm build and not used.
+
+### Changed
+- New source keys: wt-hotfix-dec15, wt-hotfix-dec16, pb-hotfix-dec17, bz-hotfixes-dec18, bz-mage-dec22, kv-patches.
+- Bug lane list in the comment extended with haste, resist, attackpower.
+- ForeverRules.toc: Version 8 -> 9, X-Updated 2026-12-08 -> 2026-12-25.
+- No combat, talent or item value changed. No source this period touched crit multipliers, the hit tables, the 1% spell hit floor, rating conversions, wand rules or talent point totals.
+
+### Bugs
+- New set-bonus-not-activating (proc), confirmed, fixedIn 1.60.1.71427. Blizzard, December 15: fixed a bug that kept the Rock Sentinel Slicer, Matron's Call and Spirit of Eskhandar 4-piece set bonuses from activating. Source: https://www.warcrafttavern.com/forever/news/class-adjustments-raid-nerfs-wow-forever-hotfixes-for-december-15/
+- New fury-enrage-crit-taken (crit), confirmed, fixedIn 1.60.1.71427. Blizzard, December 16: "Fixed an issue with the Fury Warrior Enrage talent not granting the correct damage increase from the Warrior being hit with a critical strike." Source: https://www.warcrafttavern.com/forever/news/even-more-raid-nerfs-wow-forever-hotfixes-for-december-16/
+- New rain-of-fire-haste (haste), confirmed, fixedIn 1.60.1.71542. Blizzard, December 17: "Fixed an issue where Rain of Fire's channel was benefitting from Haste." Source: https://patchbot.io/games/world-of-warcraft-forever/articles/2788-hotfixes-december-17-2026
+- New arcane-subtlety-missing (resist), confirmed, fixedIn 1.60.1.71542. Blizzard, December 17: "Arcane Wrath now correctly benefits from the Gnome racial Eureka! and the Arcane Subtlety talent." and "Counterspell now correctly benefits from the Arcane Subtlety talent." Same source.
+- New creature-ap-set-ranged (attackpower), confirmed, fixedIn 1.60.1.71542. Blizzard, December 18: "Fixed a bug preventing some creature-specific Attack Power set bonuses from correctly affecting Ranged Attack Power." Source: https://www.wowhead.com/forever/blue-tracker/news/us/wow-forever-hotfixes-december-18-2026-world-of-warcraft-blizzard-news-24315281
+- eureka-partial: still open, checked 2026-10-02 -> 2026-12-25, desc extended. The December 17 Arcane Wrath line is a partial fix. Blizzard does not say the wider issue is solved.
+- fixedIn convention: hotfixes are server-side, so fixedIn is the live client build on the hotfix day. December 15 and 16 -> 71427 (live from December 14). December 17 and 18 -> 71542 (trackers date it December 17 evening PT and December 18). If you'd rather use 71427 for the December 17 fixes, change those two entries.
+- pvp-crit-half: unchanged (open). No hotfix from December 9 to 22 mentions PvP crit damage. Still worth a duel check.
+- revelation-autoattack-crit: unchanged (reported). No new word.
+- Glancing (3 entries), arcane-missiles-pushback, next-attack-queue, bear-armor-mult, parry-block-behind, debuffs-no-threat: unchanged (open). Nothing in this period's hotfixes covers them. The Plated Armorfish Bear Form armor line shows again on the December 15 hotfix page, but it's the December 1 entry still listed on the living post, not a new fix.
+
+### Conflicts with tested values
+- None. No value in Rules.lua has status tested yet.
+
+### Seen but not added (no key in Rules.lua, or not confirmed)
+- Haste: Arcanum of Rapidity changed from +1% melee and ranged attack speed to +1% haste including spell casts, December 22. Not in Blizzard's notes, seen in the wago.tools hotfix log by https://kami-labs.fr/en/wow-forever/arcanum-de-rapidite-wow-forever-hate-des-sorts/ and https://maxdps.com/forever/patch-notes/2026-12-22. It's an enchant, not gear, so combat.hasteOnGear stays false. Worth an in-game cast time check.
+- Spell power coefficients set to 0% on December 22, per MaxDPS's file diff only: Dragonbreath Chili, Shadow Oil, Frost Oil, Blackblade of Shahram, Venomhide Poison, plus four future-raid procs. MaxDPS's own page says the diff compared 71542 with itself, so treat as unconfirmed. https://maxdps.com/forever/patch-notes/2026-12-22
+- Mage tuning, live December 22 (US) and 23 (EU), Blizzard: Pyroblast impact +11%, Fire Blast +9%, Fireball impact +13%, Scorch +12%, Arcane Missiles +13%, Arcane Blast +14%, Arcane Wrath +19%, all base damage. Blizzard expects more class changes in January. https://us.forums.blizzard.com/en/wow/t/2457893/1 (key bz-mage-dec22)
+- December 15 class pass (Blizzard): Paladin Holy Shock base healing +100%, larger Oath of Light and Flash of Light bonuses; Priest Soul Warding discount up, Penance healing doubled, Power Infusion now also on the Priest; Shaman Riptide shorter cooldown and more scaling, Chain Heal bonus from Riptide up, Mana Tide Totem +25% mana; Warrior Spearing Strike now generates 15 Rage with a 15s cooldown (was a 15 Rage cost, 20s), Fury Enrage reworked into chance-based damage bonuses, Iron Will 3 points for 5/10/15%. Source: wt-hotfix-dec15.
+- December 14: Winter's Chill chance with Frostbolt now scales with that Frostbolt's cast time against max rank cast time. December 11: higher base absorb and healing on lower ranks of some Mage, Priest and Warlock spells (Mana Shield, Drain Life and others). Rank coefficients themselves not mentioned, so rankCoefficientPlateauLevel stays.
+- December 22 per MaxDPS: Warrior Reckless Swings GCD 1.0 -> 1.5s; drinks and rations +25% mana.
+- Items: raid loot from Barrow Deeps, Hyjal Summit and Onyxia's Lair modestly improved (December 14), no numbers. Darkmoon Card: Heroism had its city bonus activation chance at all times inside cities, fixed December 17 (not added, affects cities only). No news on the hidden item share.
+- Raid and dungeon tuning December 10 to 18 (boss and trash health and damage cuts) doesn't touch player math.
+- Could not read: wago.tools/builds (robots), the Blizzard news hotfix page (metadata only). Hotfix text came from the Blizzard forum raw post, PatchBot and Warcraft Tavern copies of Kaivax's posts.
+
+## Beta folder version 8, 2026-12-08
+
+Scheduled review of everything published since 2026-12-04: Blizzard hotfixes of December 4, 7 and 8, the December 7 class tuning pass and the newest client build. No new Known Issues edition (still November 5).
+
+### Build
+- Build: 1.60.1.71139 -> 1.60.1.71309. Client build dated December 5 by https://metammo.com/wow-forever/patch-notes (new key mm-patch-notes). https://theforeverera.com/en/builds/ says it was detected on the Battle.net CDN on December 5. No source lists anything newer. Same decision as version 7: the field tracks the newest live build. wago.tools/builds still refuses automated reading.
+
+### Changed
+- New source keys: bz-hotfixes-dec8, mm-patch-notes.
+- Bug lane list in the comment extended with proc.
+- ForeverRules.toc: Version 7 -> 8, X-Updated 2026-12-04 -> 2026-12-08.
+- No combat, talent or item value changed. No source this period touched crit multipliers, hit tables, the 1% spell hit floor, ratings, haste, coefficients, wands or talent point totals.
+
+### Bugs
+- New revelation-holy-shock-consumed (crit), confirmed, fixedIn 1.60.1.71309. Blizzard, December 8: Revelation "is no longer incorrectly consumed by the initial cast of Holy Shock and Light's Vigil", which had stopped both from critting. Source: https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-8-2026
+- New hunter-pet-hit-excess (hit, pet), confirmed, fixedIn 1.60.1.71309. Blizzard, December 8: "Hunter pets were gaining too much hit chance, and now they gain hit chance from the Hunter's Ranged Hit Chance." Same source.
+- New pet-autoattack-damage-bonus (pet), confirmed, fixedIn 1.60.1.71309. Blizzard, December 8, Hunter and Warlock: "Pet auto attack damage reduced by 20%", described as a fix for an unintended pet damage increase. Same source. Ties in with the December 4 Hunter note that Summon Hawk was cut about 25% for "an unintended increase to pet damage that was part of a previous fix".
+- New set-bonus-double-proc (proc), confirmed, fixedIn 1.60.1.71309. Blizzard, December 8: the Iceblade Hacker, Warblade of Caer Darrow, Dreadfrost Saber and Defias Enforcer's Garb set bonus "could be incorrectly activated by non-damaging attacks or could be incorrectly activated twice by Execute." Same source.
+- Hotfixes are server-side, so 71309 is the live build they landed on, same convention as version 7.
+- revelation-autoattack-crit: unchanged (reported). The December 8 Revelation fix covers Holy Shock and Light's Vigil only, not the auto-attack report.
+- pvp-crit-half, glancing (3 entries), arcane-missiles-pushback, next-attack-queue, bear-armor-mult, eureka-partial, parry-block-behind, debuffs-no-threat: unchanged (open). No hotfix from December 4 to 8 mentions any of them.
+
+### Conflicts with tested values
+- None. No value in Rules.lua has status tested yet.
+
+### Seen but not added (no key in Rules.lua)
+- Shaman Maelstrom Weapon now adds 1/3/5/7/9% spell hit per stack and 3/6/9/12/15% Lightning Bolt damage per stack. Live December 7 (announced last review). Elemental Call of Thunder also halves Lightning Bolt and Chain Lightning mana cost. Lightning Mastery cooldown 3 -> 2 min.
+- December 7 tuning (Blizzard): Druid Natural Reaction dodge 2/4/6/8/10% (was 1-5%), Thick Hide armor per level 1/2/3 (was 0.66/1.33/2), Lacerate 20% weapon damage per stack (was 10%), lower Maul, Lacerate and Primal Bite threat. Paladin Righteous Fury threat 80% (was 33%), Seal of Fury, Judgement of Fury and Holy Shield damage about -18%, Seal of Fury absorb 100% (was 50%), Improved Righteous Fury 4/8/12% (was 3/6/9%), Holy Shock base healing +20%, Oath of Light about +50%. Priest Shadow Weaving 3% per stack (was 2%), Improved Mind Flay 18/25% per tick (was 10/20%). Rogue Eviscerate +11%, Deadly Poison +35%, Instant Poison +20%, Garrote and Rupture +18%, Mutilate 100% weapon damage (was 90%) and +50% vs poisoned (was 20%), Aggression 10/20/30% (was 5/10/15%), Hemorrhage 145% (was 100%), 210% with a dagger (was 145%), Death Mark stored-damage cap +50%. Sources: https://www.wowhead.com/forever/news/off-screen-talents-fixed-class-tuning-now-live-wow-forever-hotfixes-for-december-384134 and https://www.icy-veins.com/wow-forever/news/big-pre-raid-class-tuning-pass-in-wow-forever-december-4th-and-7th/
+- Source conflict: wowforevertalents' client diff shows Improved Mind Flay 18/35%, Blizzard's post says 18/25%. It also lists Rogue Dual Wield Specialization 50/100% off-hand damage (was 25/50%), "not in Blizzard's post". https://wowforevertalents.com/patch-notes/
+- Death Mark cap per wowforevertalents: 248 (was 165) + 6% (was 4%) of Attack Power, multiplied by (1 + crit chance). Fan datamine only.
+- Build 71309 client data per metammo: Druid Balance talent renames and rank changes (Improved Starfire 5 -> 2 ranks, Dreamstate, Starlight Wrath, Moon and Stars), Moonkin Form and Starfire spell data changed. No numbers given.
+- December 8: Hunter and Warlock pets base health and health scaling +25%, Mend Pet and Health Funnel +25%. Touch of the Grave 5% -> 4% of max health, heals 25% more.
+- December 7: some early-development Priest and Hunter talents were reachable off screen, now removed and refunded. Potions of Demon Slaying and Beast Slaying now grant Ranged Attack Power. Some items didn't display their expertise (display only).
+- December 7: Bind-on-Pickup boss loot now limited to players present at the kill.
+- Could not read: wago.tools/builds (robots) and the Icy Veins December 7 hotfix article (client error).
+
+## Beta folder version 7, 2026-12-04
+
+Scheduled review of everything published since 2026-10-04 (two months, the first review since then). The beta ended in late October and WoW Forever launched on November 4, so this covers the last beta updates (October 8, October 15, October 26 racials), the November 2 launch notes and the live hotfixes up to December 4.
+
+### Build
+- Build: 1.60.1.70205 -> 1.60.1.71139. Decision: the beta is over, so the field now tracks the newest live build. 71139 (November 25, with hotfixes on top through December 4) is listed as current by https://foreverchanges.pro/patch-notes, https://talentsforever.com/builds and https://wowforevertalents.com/patch-notes/. The newest build any source labels beta is 1.60.1.70753 (November 2, talentsforever); 70790 is listed there as the launch build. wago.tools/builds still blocks automated reading, so the wow_classic_beta product row could not be checked. If you'd rather keep this field beta-only, set it back to 1.60.1.70753.
+
+### Changed
+- New combat.wandStandStill: 0.5 confirmed. Blizzard, October 15: "Wands now require you to stand still for 0.5 seconds before shooting, matching early versions of World of Warcraft." Auto Shot got the same rule. Source: https://eu.forums.blizzard.com/en/wow/t/631316/6 (new key bz-devnotes-oct15)
+- New combat.bearCritRageBonus: 1.0 reported. wow.gg's summary of the October 8 notes: "Bonus rage from the Druid's own critical strikes has been increased from 75% to 100%." Blizzard's own text not seen (October 1 notes had 75%), so reported only. Source: https://wow.gg/guides/wow-forever-beta-tuning-08-10-26 (new key wowgg-oct8). Closes the open question from versions 4 and 5.
+- New source keys: bz-devnotes-oct15, wowgg-oct8, bz-hotfixes, iv-hotfix-dec1, fc-patch-notes, bz-known-issues-live.
+- Bug lane list in the comment extended with pet.
+- ForeverRules.toc: Version 6 -> 7, X-Updated 2026-10-04 -> 2026-12-04.
+
+### Bugs
+- ret-aura-target-sp: fixedIn nil -> "1.60.1.70425", src bz-known-issues -> wowgg-oct8. October 8 notes: Retribution Aura "now uses the Paladin's own spell power instead of that of the ally being attacked"; base damage back to Classic (about -33%), SP ratio 13.3% -> 6%. Blizzard gives no build; 70425 (October 15) is the first numbered build after October 8, so the fix is in it at the latest. Source: https://wow.gg/guides/wow-forever-beta-tuning-08-10-26
+- New pet-melee-crit-zero (crit, pet), confirmed, fixedIn 1.60.1.71139: Hunter and Warlock pets had 0% crit on melee basic attacks; Summoned Hawks had about 5% too little crit. Blizzard hotfix November 25: "Fixed an issue where pets had 0% critical strike chance on melee basic attacks." Source: https://www.wowhead.com/forever/blue-tracker/news/us/wow-forever-hotfixes-december-4-2026-world-of-warcraft-blizzard-news-24315281
+- New demon-pet-spell-crit (crit, pet), confirmed, fixedIn 1.60.1.71139: Succubus and Incubus had the wrong spell crit chance (about 5% too high). Hotfix December 1. Sources: https://www.icy-veins.com/wow-forever/news/big-hp-buffs-for-everyone-enemy-damage-increased-class-fixes-wow-forever-hotfixes-december-1st/ and https://foreverchanges.pro/patch-notes
+- New item-bleed-armor (armor), confirmed, fixedIn 1.60.1.71139: bleeds from items such as Barman Shanker were partly reduced by target armor. Hotfix December 1. Source: the Icy Veins December 1 article above.
+- Hotfixes are server-side, so 71139 is the live build they landed on, not a new client build.
+- pvp-crit-half: unchanged (open). An automated summary of Blizzard's development notes thread mentions "Critical strikes in PvP no longer have reduced efficacy" (October 8), but the line could not be found in Blizzard's text, the October 15 post, the wow.gg October 8 summary or any hotfix post. Kept open. Worth a quick in-game check with a duel.
+- debuffs-no-threat: unchanged (open), partly fixed. October 8 (wow.gg): Demoralizing Roar and Demoralizing Shout now generate threat on all affected enemies. October 15 (Blizzard): "Faerie Fire: Now generates threat while in Bear Form or Dire Bear Form". Faerie Fire outside Bear Form and other debuffs not covered.
+- bear-armor-mult: unchanged (open). December 1 hotfix fixes one item only: "The Plated Armorfish no longer has its Armor multiplied by Bear Form and Dire Bear Form."
+- eureka-partial: unchanged (open). October 15: "Eureka!: Now an 8 second buff with no charges. Same effect on damage and ability costs. Now also benefits Power Word: Shield." No statement that the partial-coverage bug is fixed.
+- revelation-autoattack-crit: unchanged (reported). November 25 hotfix changed something else: Revelation now rolls once per AoE wave instead of per target and no longer covers the full duration of channels. The auto-attack crit report is not addressed.
+- Glancing (3 entries), arcane-missiles-pushback, next-attack-queue, parry-block-behind: unchanged (open). The newest Known Issues post (November 5, https://us.forums.blizzard.com/en/wow/t/known-issues-wow-forever-updated-nov-5/2402363) lists no combat issues at all, but doesn't say these are fixed, and no patch note or hotfix mentions them.
+
+### Conflicts with tested values
+- None. No value in Rules.lua has status tested yet.
+
+### Seen but not added (no key in Rules.lua, or not confirmed)
+- Stamina: 15 health per point above 20 (was 10), December 1 hotfix, also in PvP. Food, bandage and healing potion healing +25%; drink mana +25%. Outdoor enemies +20% damage, level 50+ dungeons +10%.
+- Racials, October 26: Human Ruthless crit 2% -> 1%; Orc Savage (+1% crit) removed; Dwarf Earth Fury (+2% crit damage) removed, new Dwarf Artisan's Precision +1% hit with spells and attacks; Tauren Endurance now only 5% health.
+- Hit talents, November 2: Mage Precision (renamed from Elemental Precision, 3 points) 2/4/6% hit with all spells; Paladin Divine Precision 4/8% Holy hit (was 6/12/18%). Paladin Judgement uses ranged hit (November 11); Judgement of Command counts as melee (November 13). From December 7 (announced, not yet live): Shaman Maelstrom Weapon adds 1/3/5/7/9% spell hit.
+- Crit talents, November 2: Paladin Conviction 2/4/6% crit to all spells and attacks; Mage Critical Mass 3 points 6% (was 10%), Incineration 5 points 10%; Arcane Mind doubles Arcane crit damage; Shaman Call of Thunder +5% Lightning Bolt and Chain Lightning crit, Lightning Overload 10/20/30%; Rogue Lethality 2 points +10/20% crit damage; Priest Vampiric Embrace healing can't crit. November 25: Balance Eclipse adds 7/13/20% Wrath crit at all times.
+- Coefficients: Retribution Aura and Thorns SP ratio 13.3% -> 6% (October 8); Consecration tick 0.095 -> 0.042 and Fire Nova 0.214 -> 0.143 (October 16, from a summary only); Warlock Wrack 0.286 per second (November 2); Wild Growth healing 3.3% -> 6.6% (November 13); Rogue Deadly Poison AP 0.0045 -> 0.009, Instant 0.005 -> 0.01; Hunter Arcane Shot AP 0.1 -> 0.15, Serpent Sting tick 3% -> 5%.
+- Low ranks, November 2: talents no longer lose trigger chance on low-rank spells, except Arcane Concentration, Frostbite and Fingers of Frost on ranks learned more than 12 levels below you. This is proc chance, not the spell power penalty, so rankCoefficientPlateauLevel (20, reported) stays as is.
+- Haste: Skyborne Wind-Blessed 3% -> 2%. Still no haste rating seen on gear, so hasteOnGear stays.
+- Items: Fengus' Ferocity and Darkmoon Faire buffs gave twice the intended spell power, fixed November 23. Blessed Band of Light lost its Hit stat (November 13). No new numbers on the hidden item share.
+- Damage tuning: launch notes (November 2) raised damage for every class and creature health to match. December 4 Hunter nerf is live: Arcane Shot about -30%, Hunter's Mark 143 -> 90 ranged AP, Trueshot Aura 100 -> 90, Lone Wolf 20% -> 15%, Summon Hawk about -25%. A Druid, Paladin, Priest, Rogue and Shaman pass is announced for Monday December 7, before raids open December 9. The Icy Veins article on it (https://www.icy-veins.com/wow-forever/news/big-pre-raid-class-tuning-pass-in-wow-forever-december-4th-and-7th/) would not load, so the next review should read it.
+- Player report linked from the November 5 Known Issues post: Hunter Auto Shot prevents other abilities from casting. Not on the official list, not added.
+- No new source on spell or melee crit multipliers, the hit tables, the 1% spell hit floor, rating conversions, wand crit or talent point totals.
+- Could not read: wago.tools/builds (robots), wowf.io patch notes (robots), the Icy Veins news index and its December 3 and December 4/7 articles (site errors).
+
 ## Version 12, 2026-10-30
 
 Scheduled review. The beta closed October 23. Client builds kept coming before launch; two trackers agree on 1.60.1.70685 (October 28). Blizzard's only new combat post is the October 26 racial pass, which touches no key or listed bug.

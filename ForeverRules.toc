@@ -2,7 +2,7 @@
 ## Title: Forever Rules
 ## Notes: Shared WoW Forever combat rules and known bugs. Read by Forever Spellmath and the Forever Coach app.
 ## Author: Kat
-## Version: 12
-## X-Updated: 2026-10-30
+## Version: 13
+## X-Updated: 2026-12-29
 
 Rules.lua
