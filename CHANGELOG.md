@@ -2,6 +2,42 @@
 
 Newest first. Every change lists the date, what changed, old and new value, and the source.
 
+## Version 14, 2027-01-01
+
+Scheduled review. Blizzard has published nothing new on Forever combat since 2026-12-29: no hotfix list after December 18, no class post after the December 21 Mage tuning, Known Issues still the November 5 edition. This run corrected the hit table instead, which still rested on one beta-era guide.
+
+### Build
+- Unchanged: 1.60.1.71619. Current on https://foreverchanges.pro/patch-notes, https://wowforevertalents.com/patch-notes/ and https://talentsforever.com/hotfixes, read from copies saved January 1. Test realm still 1.60.2.71567. wago.tools/builds was not tried again, it refuses automated reading.
+
+### Changed
+- combat.spellHit[0]: 0.97 -> 0.96 (4% miss vs same level), reported, src wct-stats -> ec-hitcap.
+- combat.spellHit[3]: 0.84 -> 0.83 (17% miss vs raid boss), reported, src wct-stats -> ec-hitcap.
+- combat.physicalHit[3]: 0.91 -> 0.92 (8% miss vs raid boss), reported, src wct-stats -> ec-hitcap.
+- combat.physicalHit[0]: value stays 0.95, src wct-stats -> ec-hitcap.
+- combat.spellMaxHit: 0.99 unknown -> 1.0 reported, src wct-stats -> cc-hitcap. ConquestCapped: the 1% always-miss rule "is gone". ExpCarry cites a raid log analysis that found no spell misses at or above 17% in its capped sample.
+- Why: https://expcarry.com/wow-forever-hit-cap-expertise (December 23) takes the same-level and raid values from client tooltip text and cites a log analysis with no misses at 8% or above in 15,047 melee specials and 2,902 Hunter shots. https://conquestcapped.com/guides/wow-forever/wow-forever-hit-cap/ (December 29) says they are the numbers the character panel shows. https://www.method.gg/wow-forever/how-does-hit-chance-work-in-wow-forever and https://rankedboost.com/world-of-warcraft/forever/stats/hit/ give the same raid values. Not confirmed by Blizzard, so reported.
+- Effect: Forever Spellmath reads spellHit and spellMaxHit. Its spell hit estimate drops 1 point vs same-level and raid boss targets, and its cap rises from 99% to 100%.
+- New source keys: ec-hitcap, cc-hitcap.
+- ForeverRules.toc: Version 13 -> 14, X-Updated 2026-12-29 -> 2027-01-01.
+
+### Bugs
+- None changed. No source reports a fix for any open bug.
+
+### Conflicts with tested values
+- None. No value in Rules.lua has status tested yet.
+
+### Conflicts between sources
+- https://www.warcrafttavern.com/forever/guides/stats/ still gives 3% and 16% for spells, 9% for melee vs raid bosses, and calls the 1% floor unknown. It names no source for the numbers, so the four agreeing guides win.
+- Method suspected in October that a 1% miss remains, untested. https://rankedboost.com/world-of-warcraft/forever/stats/hit/ notes Blizzard hasn't said.
+
+### Seen but not added (no key in Rules.lua, or not confirmed)
+- +1 and +2 levels: ExpCarry lists 5% and 6% for spells and 5.5% and 6% for melee, taken from the WoWSims Forever code and not measured. They match the Classic values here, which stay classic. Another compilation it cites has 5.2% and 5.4% for melee.
+- Dual wield white hits: 24% miss vs same level, about 27% vs raid bosses (Method says 29%).
+- RankedBoost estimates 10 rating per 1% hit and 14 per 1% crit at level 60. ConquestCapped says gear hit is a flat percentage. Conflict, worth a look at an item in game.
+- Glancing numbers differ between Destructoid (40% chance, 35% less damage vs raid bosses) and ConquestCapped. Not added.
+- Blizzard's December 18 team letter, as reported by https://www.gamerfuzion.com/world-of-warcraft-forever-team-letter-balance-changes-slow-down-new-year-plans/: recent change frequency "will not be the norm going forward". Hardcore goes live February 4, 2027.
+- Could not read: the Icy Veins news list (server error) and the Blizzard letter itself. Wowhead's Forever news list was not retried, it came back empty on December 29.
+
 ## Version 13, 2026-12-29
 
 Merge. Kat chose to move the scheduled review from the _classic_beta_ folder to this one, the copy the live game loads.

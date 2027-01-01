@@ -11,8 +11,8 @@
 -- Changes go in CHANGELOG.md with the date and source.
 
 ForeverRules = {
-    version = 13,
-    updated = "2026-12-29",
+    version = 14,
+    updated = "2027-01-01",
     build = "1.60.1.71619",   -- newest beta build any source cited on the update date
 
     sources = {
@@ -53,6 +53,8 @@ ForeverRules = {
         ["bz-devnotes-oct8"]     = "https://us.forums.blizzard.com/en/wow/t/wow-forever-beta-development-notes-%E2%80%93-updated-october-8/2360696/5",
         ["gh-build-70291"]       = "https://github.com/ElliotWood/Forever/pull/757",
         ["ws-pet-creature"]      = "https://github.com/wowsims/forever/issues/1802",
+        ["ec-hitcap"]            = "https://expcarry.com/wow-forever-hit-cap-expertise",
+        ["cc-hitcap"]            = "https://conquestcapped.com/guides/wow-forever/wow-forever-hit-cap/",
     },
 
     combat = {
@@ -74,22 +76,22 @@ ForeverRules = {
         spellHit = {
             [-2] = { v = 0.98, s = "classic" },
             [-1] = { v = 0.97, s = "classic" },
-            [0]  = { v = 0.97, s = "reported", src = "wct-stats", checked = "2026-09-29", note = "3% miss vs same level" },
+            [0]  = { v = 0.96, s = "reported", src = "ec-hitcap", checked = "2027-01-01", note = "4% miss vs same level" },
             [1]  = { v = 0.95, s = "classic" },
             [2]  = { v = 0.94, s = "classic" },
-            [3]  = { v = 0.84, s = "reported", src = "wct-stats", checked = "2026-09-29", note = "16% miss vs raid boss" },
+            [3]  = { v = 0.83, s = "reported", src = "ec-hitcap", checked = "2027-01-01", note = "17% miss vs raid boss" },
         },
-        spellMaxHit = { v = 0.99, s = "unknown", src = "wct-stats", checked = "2026-09-29",
-            note = "Unknown whether the Classic 1% floor stays" },
+        spellMaxHit = { v = 1.0, s = "reported", src = "cc-hitcap", checked = "2027-01-01",
+            note = "Classic's 1% always-miss floor looks gone: no spell misses at 17% hit in a raid log sample (ec-hitcap). Blizzard hasn't said" },
 
         -- Melee and ranged chance to hit by target level minus yours
         physicalHit = {
             [-2] = { v = 0.96, s = "classic" },
             [-1] = { v = 0.955, s = "classic" },
-            [0]  = { v = 0.95, s = "reported", src = "wct-stats", checked = "2026-09-29", note = "5% miss vs same level" },
+            [0]  = { v = 0.95, s = "reported", src = "ec-hitcap", checked = "2027-01-01", note = "5% miss vs same level" },
             [1]  = { v = 0.945, s = "classic" },
             [2]  = { v = 0.94, s = "classic" },
-            [3]  = { v = 0.91, s = "reported", src = "wct-stats", checked = "2026-09-29", note = "9% miss vs raid boss" },
+            [3]  = { v = 0.92, s = "reported", src = "ec-hitcap", checked = "2027-01-01", note = "8% miss vs raid boss" },
         },
 
         wandUsesSpellPower = { v = false, s = "confirmed", src = "outpost-sp", checked = "2026-09-29",
